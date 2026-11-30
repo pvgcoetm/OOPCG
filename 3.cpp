@@ -1,158 +1,110 @@
-//Problem Statement - Publication, Book and Magazine using Run-Time Polymorphism
-//Name - Nachiket Bedekar    Class - SY IT B   Batch - S1  Roll no: 03(5044)
 #include <iostream>
-#include <iomanip>
 #include <string>
-
 using namespace std;
 
 // Base Class
-class Publication
-{
-protected:
-    string title;
-    float price;
-    int copies;
-
+class Publication {
 public:
+    string title;
+    double price;
+    int copies;
+    static double totalSales; // Tracks combined sales of all publications
 
-    void getData()
-    {
-        cout << "Enter Title : ";
-        getline(cin >> ws, title);
-
-        cout << "Enter Price : ";
-        cin >> price;
-
-        cout << "Enter Number of Copies : ";
-        cin >> copies;
+    Publication(string t, double p, int c) {
+        title = t;
+        price = p;
+        copies = c;
     }
-
-    // Virtual Function
-    virtual void saleCopy()
-    {
-        float total = price * copies;
-
-        cout << "\nPublication Sales = " << total << endl;
+x`
+    // Virtual function for Run-Time Polymorphism
+    virtual void saleCopy(int qty) {
+        if (qty <= copies) {
+            copies -= qty;
+            double saleAmount = qty * price;
+            totalSales += saleAmount;
+            cout << "Sold " << qty << " copies of '" << title << "' | Amount: " << saleAmount << endl;
+        } else {
+            cout << "Insufficient stock for '" << title << "'!" << endl;
+        }
     }
 };
 
-// Derived Class Book
-class Book : public Publication
-{
-private:
+double Publication::totalSales = 0;
+
+// Derived Class 1: Book
+class Book : public Publication {
+public:
     string author;
 
-public:
-
-    void orderCopies()
-    {
-        cout << "\nEnter Author Name : ";
-        getline(cin >> ws, author);
+    Book(string t, double p, int c, string a) : Publication(t, p, c) {
+        author = a;
     }
 
-    void saleCopy() override
-    {
-        float total = price * copies;
+    void orderCopies(int qty) {
+        copies += qty;
+        cout << "Ordered " << qty << " copies of Book '" << title << "' by " << author
+             << ". New stock: " << copies << endl;
+    }
 
-        cout << "\n------ BOOK DETAILS ------";
-        cout << "\nTitle : " << title;
-        cout << "\nAuthor : " << author;
-        cout << fixed << setprecision(2);
-        cout << "\nPrice : " << price;
-        cout << "\nCopies Sold : " << copies;
-        cout << "\nTotal Book Sales : " << total << endl;
+    void saleCopy(int qty) override {
+        if (qty <= copies) {
+            copies -= qty;
+            double saleAmount = qty * price;
+            totalSales += saleAmount;
+            cout << "[Book Sale] '" << title << "' (" << author << ") x " << qty
+                 << " = " << saleAmount << endl;
+        } else {
+            cout << "Insufficient Book stock!" << endl;
+        }
     }
 };
 
-// Derived Class Magazine
-class Magazine : public Publication
-{
-private:
+// Derived Class 2: Magazine
+class Magazine : public Publication {
+public:
     int orderQty;
 
-public:
-
-    void receiveIssue()
-    {
-        cout << "\nEnter Order Quantity : ";
-        cin >> orderQty;
+    Magazine(string t, double p, int c, int oQty) : Publication(t, p, c) {
+        orderQty = oQty;
     }
 
-    void saleCopy() override
-    {
-        float total = price * copies;
+    void receiveIssue() {
+        copies += orderQty;
+        cout << "Received new issue of Magazine '" << title << "' (" << orderQty
+             << " copies). New stock: " << copies << endl;
+    }
 
-        cout << "\n------ MAGAZINE DETAILS ------";
-        cout << "\nTitle : " << title;
-        cout << fixed << setprecision(2);
-        cout << "\nPrice : " << price;
-        cout << "\nCopies Sold : " << copies;
-        cout << "\nIssue Quantity : " << orderQty;
-        cout << "\nTotal Magazine Sales : " << total << endl;
+    void saleCopy(int qty) override {
+        if (qty <= copies) {
+            copies -= qty;
+            double saleAmount = qty * price;
+            totalSales += saleAmount;
+            cout << "[Magazine Sale] '" << title << "' x " << qty
+                 << " = " << saleAmount << endl;
+        } else {
+            cout << "Insufficient Magazine stock!" << endl;
+        }
     }
 };
 
-int main()
-{
-    Publication *p;
+int main() {
+    Book b1("Clean Code", 500.0, 10, "Robert Martin");
+    Magazine m1("Tech Today", 150.0, 20, 15);
 
-    // Book
-    Book b;
+    // Ordering copies & receiving issue
+    b1.orderCopies(5);      // Stock becomes 15
+    m1.receiveIssue();      // Stock becomes 35
 
-    cout << "\nBOOK INFORMATION\n";
+    cout << "\n--- Processing Sales (Run-Time Polymorphism) ---\n";
+    Publication* pub;       // Base class pointer
 
-    b.getData();
-    b.orderCopies();
+    pub = &b1;
+    pub->saleCopy(4);       // Calls Book::saleCopy() at runtime
 
-    p = &b;
-    p->saleCopy();
+    pub = &m1;
+    pub->saleCopy(6);       // Calls Magazine::saleCopy() at runtime
 
-    // Magazine
-    Magazine m;
-
-    cout << "\n\nMAGAZINE INFORMATION\n";
-
-    m.getData();
-    m.receiveIssue();
-
-    p = &m;
-    p->saleCopy();
+    cout << "\nTotal Publication Sales: " << Publication::totalSales << endl;
 
     return 0;
 }
-
-/*
-OUTPUT:
-
-BOOK INFORMATION
-
-Enter Title : C++ Programming
-Enter Price : 500
-Enter Number of Copies : 10
-
-Enter Author Name : Bjarne Stroustrup
-
------- BOOK DETAILS ------
-Title : C++ Programming
-Author : Bjarne Stroustrup
-Price : 500.00
-Copies Sold : 10
-Total Book Sales : 5000.00
-
-
-MAGAZINE INFORMATION
-
-Enter Title : Technology Today
-Enter Price : 150
-Enter Number of Copies : 20
-
-Enter Order Quantity : 25
-
------- MAGAZINE DETAILS ------
-Title : Technology Today
-Price : 150.00
-Copies Sold : 20
-Issue Quantity : 25
-Total Magazine Sales : 3000.00
-*/

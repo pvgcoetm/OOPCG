@@ -1,49 +1,45 @@
-/*Name - Nachiket Bedekar  Class - SY IT B   Batch - S1   Roll no - 5044 
-Assignment no - 4 OOPCG */
-
 #include <iostream>
+#include <string>
 using namespace std;
 
 class Learner {
 public:
     void attendClasses() {
-        cout << "Student attends university classes." << endl;
+    cout << "Student is attending classes." << endl;
     }
 
     void study() {
-        cout << "Student studies academic subjects." << endl;
+        cout << "Student is studying." << endl;
     }
 };
 
 class Participant {
 public:
     void joinClub() {
-        cout << "Student joins university clubs." << endl;
+        cout <<" joined a university club." << endl;
     }
 
     void attendEvent() {
-        cout << "Student participates in university events." << endl;
+        cout <<" is participating in an event." << endl;
     }
 };
 
+// Student implementing both interfaces
 class Student : public Learner, public Participant {
+public:
+
+
 };
 
 int main() {
-    Student s;
 
+    Student s;
     s.attendClasses();
     s.study();
+
+    // Behaviours from Participant
     s.joinClub();
     s.attendEvent();
 
     return 0;
 }
-
-/* 
-OUTPUT : 
-Student attends university classes.
-Student studies academic subjects.
-Student joins university clubs.
-Student participates in university events.
-*/

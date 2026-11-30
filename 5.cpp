@@ -1,53 +1,60 @@
+
 #include <iostream>
 using namespace std;
+
 class Payment {
 public:
     virtual void pay() {
-        cout << "General payment method" << endl;
+        cout << "Payment";
     }
 };
+
 class CreditCard : public Payment {
 public:
     void pay() override {
-        cout << "Payment made using Credit Card" << endl;
+        cout << "Credit Card Payment";
     }
 };
+
 class UPI : public Payment {
 public:
     void pay() override {
-        cout << "Payment made using UPI" << endl;
+        cout << "UPI Payment";
     }
 };
+
 class NetBanking : public Payment {
 public:
     void pay() override {
-        cout << "Payment made using Net Banking" << endl;
+        cout << "Net Banking Payment";
     }
 };
 
 int main() {
-    Payment *payment;
+    Payment *p;
+
+    CreditCard c;
+    UPI u;
+    NetBanking n;
+
     int choice;
-    cout << "Select Payment Method:" << endl;
-    cout << "1. Credit Card" << endl;
-    cout << "2. UPI" << endl;
-    cout << "3. Net Banking" << endl;
-    cout << "Enter your choice: ";
+
+    cout << "1. Credit Card\n2. UPI\n3. Net Banking\n";
+    cout << "Enter choice: ";
     cin >> choice;
-    if (choice == 1) {
-        payment = new CreditCard();
-    }
-    else if (choice == 2) {
-        payment = new UPI();
-    }
-    else if (choice == 3) {
-        payment = new NetBanking();
-    }
+
+    if (choice == 1)
+        p = &c;
+    else if (choice == 2)
+        p = &u;
+    else if (choice == 3)
+        p = &n;
     else {
-        cout << "Invalid choice" << endl;
+        cout << "Invalid Choice";
         return 0;
     }
-    payment->pay();
-    delete payment;
+
+    p->pay();
+
     return 0;
 }

@@ -1,148 +1,136 @@
-// Problem Statement : Employee Payroll System using Inheritance
-// Name - Nachiket Bedekar
-// Class - SY IT B
-// Batch - S1
-// Roll no: 03(5044)
-
 #include <iostream>
-#include <iomanip>
 #include <string>
-
 using namespace std;
 
 // Base Class
-class Employee
-{
-protected:
-    string empName;
-    int empId;
-    string address;
-    string mailId;
-    string mobileNo;
-    double basicPay;
-
+class Employee {
 public:
+    string Emp_name, Address, Mail_id, Mobile_no;
+    int Emp_id;
 
-    // Function to accept employee details
-    void getEmployeeData()
-    {
-        cout << "Enter Employee Name : ";
-        getline(cin, empName);
-
-        cout << "Enter Employee ID : ";
-        cin >> empId;
-
+    void getEmployeeDetails() {
+        cout << "Enter Employee ID   : ";
+        cin >> Emp_id;
         cin.ignore();
-
-        cout << "Enter Address : ";
-        getline(cin, address);
-
-        cout << "Enter Email ID : ";
-        getline(cin, mailId);
-
-        cout << "Enter Mobile Number : ";
-        getline(cin, mobileNo);
-
-        cout << "Enter Basic Pay : ";
-        cin >> basicPay;
+        cout << "Enter Employee Name : ";
+        getline(cin, Emp_name);
+        cout << "Enter Address       : ";
+        getline(cin, Address);
+        cout << "Enter Mail ID       : ";
+        getline(cin, Mail_id);
+        cout << "Enter Mobile No     : ";
+        getline(cin, Mobile_no);
     }
 
-    // Function to calculate and display salary
-    void displaySalary(string designation)
-    {
-        double DA, HRA, PF, Other, Gross, Net;
+    void displayEmployeeDetails() {
+        cout << "\n========== SALARY SLIP ==========\n";
+        cout << "Employee ID   : " << Emp_id << endl;
+        cout << "Name          : " << Emp_name << endl;
+        cout << "Address       : " << Address << endl;
+        cout << "Mail ID       : " << Mail_id << endl;
+        cout << "Mobile No     : " << Mobile_no << endl;
+    }
 
-        DA = basicPay * 0.95;
-        HRA = basicPay * 0.10;
-        PF = basicPay * 0.12;
-        Other = basicPay * 0.002;
+    void calculateAndPrintSlip(string designation, double basicPay) {
+        double da = 0.95 * basicPay;              // 95% DA
+        double hra = 0.10 * basicPay;             // 10% HRA
+        double pf = 0.12 * basicPay;              // 12% PF
+        double otherAllow = 0.002 * basicPay;     // 0.2% Other Allowances
 
-        Gross = basicPay + DA + HRA + Other;
-        Net = Gross - PF;
+        double grossSalary = basicPay + da + hra + otherAllow;
+        double netSalary = grossSalary - pf;
 
-        cout << "\n========================================";
-        cout << "\n              SALARY SLIP";
-        cout << "\n========================================";
-
-        cout << "\nDesignation : " << designation;
-        cout << "\nEmployee Name : " << empName;
-        cout << "\nEmployee ID : " << empId;
-        cout << "\nAddress : " << address;
-        cout << "\nMail ID : " << mailId;
-        cout << "\nMobile No : " << mobileNo;
-
-        cout << fixed << setprecision(2);
-
-        cout << "\n\nBasic Pay : " << basicPay;
-        cout << "\nDA (95%) : " << DA;
-        cout << "\nHRA (10%) : " << HRA;
-        cout << "\nPF (12%) : " << PF;
-        cout << "\nOther Allowance (0.2%) : " << Other;
-
-        cout << "\n------------------------------";
-
-        cout << "\nGross Salary : " << Gross;
-        cout << "\nNet Salary : " << Net;
-
-        cout << "\n========================================\n";
+        displayEmployeeDetails();
+        cout << "Designation   : " << designation << endl;
+        cout << "---------------------------------\n";
+        cout << "Basic Pay     : " << basicPay << endl;
+        cout << "DA (95%)      : " << da << endl;
+        cout << "HRA (10%)     : " << hra << endl;
+        cout << "Other (0.2%)  : " << otherAllow << endl;
+        cout << "PF (12%)      : " << pf << endl;
+        cout << "---------------------------------\n";
+        cout << "Gross Salary  : " << grossSalary << endl;
+        cout << "Net Salary    : " << netSalary << endl;
+        cout << "=================================\n";
     }
 };
 
 // Derived Classes
-class Programmer : public Employee
-{
+class Programmer : public Employee {
+public:
+    double Basic_pay;
+    void generatePaySlip() {
+        getEmployeeDetails();
+        cout << "Enter Basic Pay     : ";
+        cin >> Basic_pay;
+        calculateAndPrintSlip("Programmer", Basic_pay);
+    }
 };
 
-class TeamLead : public Employee
-{
+class TeamLead : public Employee {
+public:
+    double Basic_pay;
+    void generatePaySlip() {
+        getEmployeeDetails();
+        cout << "Enter Basic Pay     : ";
+        cin >> Basic_pay;
+        calculateAndPrintSlip("Team Lead", Basic_pay);
+    }
 };
 
-class AssistantProjectManager : public Employee
-{
+class AssistantProjectManager : public Employee {
+public:
+    double Basic_pay;
+    void generatePaySlip() {
+        getEmployeeDetails();
+        cout << "Enter Basic Pay     : ";
+        cin >> Basic_pay;
+        calculateAndPrintSlip("Assistant Project Manager", Basic_pay);
+    }
 };
 
-class ProjectManager : public Employee
-{
+class ProjectManager : public Employee {
+public:
+    double Basic_pay;
+    void generatePaySlip() {
+        getEmployeeDetails();
+        cout << "Enter Basic Pay     : ";
+        cin >> Basic_pay;
+        calculateAndPrintSlip("Project Manager", Basic_pay);
+    }
 };
 
-int main()
-{
-    Programmer p;
+int main() {
+    int choice;
+    cout << "Select Designation:\n";
+    cout << "1. Programmer\n2. Team Lead\n3. Assistant Project Manager\n4. Project Manager\n";
+    cout << "Enter choice: ";
+    cin >> choice;
 
-    p.getEmployeeData();
-    p.displaySalary("Programmer");
+    switch (choice) {
+        case 1: {
+            Programmer p;
+            p.generatePaySlip();
+            break;
+        }
+        case 2: {
+            TeamLead tl;
+            tl.generatePaySlip();
+            break;
+        }
+        case 3: {
+            AssistantProjectManager apm;
+            apm.generatePaySlip();
+            break;
+        }
+        case 4: {
+            ProjectManager pm;
+            pm.generatePaySlip();
+            break;
+        }
+        default:
+            cout << "Invalid choice!\n";
+    }
 
     return 0;
 }
-
-/*
-OUTPUT:
-
-Enter Employee Name : Nachiket
-Enter Employee ID : 5044
-Enter Address : Pune
-Enter Email ID : 123@gmail.com
-Enter Mobile Number : 7789087654
-Enter Basic Pay : 100000
-
-========================================
-              SALARY SLIP
-========================================
-Designation : Programmer
-Employee Name : Nachiket
-Employee ID : 5044
-Address : Pune
-Mail ID : 123@gmail.com
-Mobile No : 7789087654
-
-Basic Pay : 100000.00
-DA (95%) : 95000.00
-HRA (10%) : 10000.00
-PF (12%) : 12000.00
-Other Allowance (0.2%) : 200.00
-------------------------------
-Gross Salary : 205200.00
-Net Salary : 193200.00
-========================================
-*/
-

@@ -1,10 +1,3 @@
-/* 
-Name: Nachiket Bedekar
-Roll Number: 5044
-CRN: 25113044
-Assignment 8 : DDA Line Drawing Algorithm
-*/
-
 #include <GL/glut.h>
 #include <iostream>
 #include <cmath>

@@ -1,6 +1,3 @@
-//Name: Nachiket Bedekar Roll No: 5044 CRN: 25113044
-//12.Implementation of 2D Transformations Using C++ and OpenGL
-
 #include <GL/glut.h>
 #include <iostream>
 #include <cmath>

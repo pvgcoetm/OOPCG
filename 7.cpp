@@ -1,65 +1,62 @@
 #include <iostream>
 #include <string>
 using namespace std;
+
+// Level 1: Base Class
 class Vehicle {
-protected:
+public:
     string brand;
     string model;
-public:
-    Vehicle(string b, string m) {
+
+    void setVehicleDetails(string b, string m) {
         brand = b;
         model = m;
     }
-    void displayVehicle() {
-        cout << "Brand: " << brand << endl;
-        cout << "Model: " << model << endl;
-    }
 };
+
+// Level 2: Derived from Vehicle
 class Car : public Vehicle {
-protected:
+public:
     int seatingCapacity;
     string fuelType;
-public:
-    Car(string b, string m, int seats, string fuel) : Vehicle(b, m) {
+
+    void setCarDetails(int seats, string fuel) {
         seatingCapacity = seats;
         fuelType = fuel;
     }
-    void displayCar() {
-        cout << "Seating Capacity: " << seatingCapacity << endl;
-        cout << "Fuel Type: " << fuelType << endl;
-    }
 };
+
+// Level 3: Derived from Car (Multilevel Inheritance)
 class ElectricCar : public Car {
-private:
-    double batteryCapacity;   
-    double chargingTime;     
 public:
-    ElectricCar(string b, string m, int seats, double battery, double charge)
-        : Car(b, m, seats, "Electric") {
+    double batteryCapacity; // in kWh
+    double chargingTime;    // in hours
+
+    void setElectricDetails(double battery, double time) {
         batteryCapacity = battery;
-        chargingTime = charge;
+        chargingTime = time;
     }
-    void displayElectricCar() {
-        cout << "Battery Capacity: " << batteryCapacity << " kWh" << endl;
-        cout << "Charging Time: " << chargingTime << " hours" << endl;
-    }
-        void displayAll() {
-        cout << "Brand: " << brand << endl;
-        cout << "Model: " << model << endl;
-        cout << "Seating Capacity: " << seatingCapacity << endl;
-        cout << "Fuel Type: " << fuelType << endl;
-        cout << "Battery Capacity: " << batteryCapacity << " kWh" << endl;
-        cout << "Charging Time: " << chargingTime << " hours" << endl;
+
+    void displayAllDetails() {
+        // Accessing attributes from Vehicle, Car, and ElectricCar
+        cout << "Brand            : " << brand << endl;
+        cout << "Model            : " << model << endl;
+        cout << "Seating Capacity : " << seatingCapacity << " seats" << endl;
+        cout << "Fuel Type        : " << fuelType << endl;
+        cout << "Battery Capacity : " << batteryCapacity << " kWh" << endl;
+        cout << "Charging Time    : " << chargingTime << " hours" << endl;
     }
 };
+
 int main() {
-    ElectricCar ec("Tata", "Nexon EV", 5, 40.5, 6);
-    cout << "Details using inherited functions:" << endl;
-    ec.displayVehicle();        // from Vehicle
-    ec.displayCar();            // from Car
-    ec.displayElectricCar();    // from ElectricCar
-    cout << endl;
-    cout << "Details accessed directly inside ElectricCar (displayAll):" << endl;
-    ec.displayAll();
+    ElectricCar ev;
+
+    // Using methods and properties inherited from all 3 levels
+    ev.setVehicleDetails("Tata", "Nexon EV");
+    ev.setCarDetails(5, "Electric");
+    ev.setElectricDetails(40.5, 6.5);
+
+    ev.displayAllDetails();
+
     return 0;
 }
