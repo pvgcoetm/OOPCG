@@ -1,3 +1,68 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 #include <iostream>
 #include <string>
 using namespace std;
@@ -15,7 +80,7 @@ public:
         price = p;
         copies = c;
     }
-x`
+
     // Virtual function for Run-Time Polymorphism
     virtual void saleCopy(int qty) {
         if (qty <= copies) {
@@ -108,3 +173,31 @@ int main() {
 
     return 0;
 }
+
+
+
+
+
+/*
+Start the program.
+Include the iostream and string header files.
+Create a base class named Publication.
+Declare data members: Title, Price, Copies and a static variable totalSales.
+Define a parameterized constructor to initialize the publication details.
+Define a virtual function saleCopy() to sell copies, update stock and calculate total sales.
+Create a derived class Book inheriting from Publication.
+Declare the Author name and define a constructor to initialize book details.
+Define orderCopies() to increase the book stock.
+Override the saleCopy() function to sell books and update total sales.
+Create another derived class Magazine inheriting from Publication.
+Define receiveIssue() to increase magazine stock.
+Override the saleCopy() function to sell magazines and update total sales.
+In the main() function, create objects of Book and Magazine.
+Order additional book copies and receive new magazine issues.
+Create a base class pointer Publication*.
+Assign the Book object to the base class pointer and call saleCopy().
+Assign the Magazine object to the base class pointer and call saleCopy().
+Display the total sales of all publications.
+Stop the program.
+
+*/

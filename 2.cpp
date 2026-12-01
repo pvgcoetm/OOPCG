@@ -1,3 +1,81 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 #include <iostream>
 #include <string>
 using namespace std;
@@ -134,3 +212,38 @@ int main() {
 
     return 0;
 }
+*/
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
+Start the program.
+Include the iostream and string header files.
+Create a base class named Employee.
+Declare employee details such as Employee ID, Name, Address, Mail ID and Mobile Number.
+Define a function getEmployeeDetails() to accept employee details from the user.
+Define a function displayEmployeeDetails() to display the employee details.
+Define a function calculateAndPrintSlip() to calculate:
+- DA = 95% of Basic Pay
+- HRA = 10% of Basic Pay
+- PF = 12% of Basic Pay
+- Other Allowances = 0.2% of Basic Pay
+- Gross Salary = Basic Pay + DA + HRA + Other Allowances
+- Net Salary = Gross Salary − PF
+Create four derived classes: Programmer, TeamLead, AssistantProjectManager and ProjectManager, inheriting from the Employee class.
+Define a function generatePaySlip() in each derived class to accept Basic Pay and generate the salary slip according to the designation.
+In the main() function, display the designation menu and accept the user's choice.
+Use a switch statement to create the respective class object and call its generatePaySlip() function.
+Display the employee details and calculated salary slip.
+Stop the program.
+*/

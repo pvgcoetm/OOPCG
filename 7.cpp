@@ -1,3 +1,83 @@
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+/*
 #include <iostream>
 #include <string>
 using namespace std;
@@ -60,3 +140,26 @@ int main() {
 
     return 0;
 }
+*/
+
+
+/*
+Start the program.
+Include the iostream and string header files.
+Create a base class named Vehicle.
+Declare two data members: Brand and Model.
+Define a function setVehicleDetails() to initialize the brand and model.
+Create a derived class named Car that inherits from the Vehicle class.
+Declare two data members: Seating Capacity and Fuel Type.
+Define a function setCarDetails() to initialize the seating capacity and fuel type.
+Create another derived class named ElectricCar that inherits from the Car class.
+Declare two data members: Battery Capacity and Charging Time.
+Define a function setElectricDetails() to initialize the battery capacity and charging time.
+Define a function displayAllDetails() to display all vehicle details inherited from the three classes.
+In the main() function, create an object of the ElectricCar class.
+Call setVehicleDetails() to set the brand and model.
+Call setCarDetails() to set the seating capacity and fuel type.
+Call setElectricDetails() to set the battery capacity and charging time.
+Call displayAllDetails() to display all the details.
+Stop the program
+*/
